@@ -1,0 +1,58 @@
+corpus_dir: data/corpus
+eval_dataset_path: data/eval_dataset.json
+index_root_dir: data/indexes
+reports_dir: reports
+dashboard_data_path: docs/data/benchmark_metrics.json
+
+embedding:
+  backend: tfidf_svd          # tfidf_svd (zero-download deterministic CPU) | fastembed
+  svd_components: 28
+  fastembed_model: BAAI/bge-small-en-v1.5
+
+generation:
+  abstention_threshold: 0.28
+  max_context_chunks: 5
+  temperature: 0.0
+
+index_profiles:
+  fixed_256:
+    strategy: fixed
+    chunk_size: 256
+    chunk_overlap: 32
+  markdown_512:
+    strategy: markdown
+    chunk_size: 512
+    chunk_overlap: 64
+
+experiments:
+  - name: bm25_only_256
+    label: "BM25 Only (Fixed 256)"
+    mode: bm25_only
+    index_profile: fixed_256
+    top_k: 5
+
+  - name: vector_only_256
+    label: "Dense Vector Only (Fixed 256)"
+    mode: vector_only
+    index_profile: fixed_256
+    top_k: 5
+
+  - name: hybrid_rrf_256
+    label: "Hybrid RRF (Fixed 256)"
+    mode: hybrid_rrf
+    index_profile: fixed_256
+    top_k: 5
+    candidate_k: 12
+    rrf_k: 60
+    bm25_weight: 1.0
+    vector_weight: 1.0
+
+  - name: hybrid_rrf_rerank_512
+    label: "Hybrid RRF + Rerank (Markdown 512)"
+    mode: hybrid_rrf_rerank
+    index_profile: markdown_512
+    top_k: 5
+    candidate_k: 12
+    rrf_k: 60
+    bm25_weight: 1.0
+    vector_weight: 1.0

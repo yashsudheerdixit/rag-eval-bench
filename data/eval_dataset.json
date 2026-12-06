@@ -1,0 +1,274 @@
+[
+  {
+    "id": "eval_001",
+    "question": "How does the platform prevent a promoted backup region from fighting an isolated old writer during failover?",
+    "expected_doc_ids": ["cloud_multi_region_failover"],
+    "expected_answer_points": ["FENCE_EPOCH_V2", "X-Region-Failover-Mode", "promoted-standby"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_002",
+    "question": "How long should the horizontal pod autoscaler wait before removing pods to avoid thrashing during spiky load?",
+    "expected_doc_ids": ["cloud_k8s_autoscaling"],
+    "expected_answer_points": ["stabilizationWindowSeconds", "300", "scaleDown", "10%"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_003",
+    "question": "Why do containers fail with exit code 137 versus suffering high tail latency while CPU looks low?",
+    "expected_doc_ids": ["cloud_k8s_autoscaling"],
+    "expected_answer_points": ["OOMKill", "limits.memory", "CPU Throttling", "limits.cpu"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_004",
+    "question": "What Envoy retry header and outlier ejection settings prevent cascading retry storms in the service mesh?",
+    "expected_doc_ids": ["cloud_service_mesh_mtls"],
+    "expected_answer_points": ["X-Envoy-Retry-On", "attempts: 2", "consecutive_5xx: 5", "max_ejection_percent: 50%"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_005",
+    "question": "What minimum percentage of On-Demand baseline capacity is required when using Spot nodes in production, and what happens on GPU dev pools?",
+    "expected_doc_ids": ["cloud_finops_spot_nodes"],
+    "expected_answer_points": ["25%", "On-Demand", "15 minutes", "scale", "0"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_006",
+    "question": "How should autovacuum settings be tuned for high-write PostgreSQL tables, and when does transaction ID wraparound alert fire?",
+    "expected_doc_ids": ["sql_postgres_mvcc_vacuum"],
+    "expected_answer_points": ["autovacuum_vacuum_scale_factor", "0.02", "autovacuum_vacuum_cost_limit", "1000", "150,000,000"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_007",
+    "question": "What causes ERR_POOL_EXHAUSTED_53300 and how should PgBouncer parameters be inspected and sized?",
+    "expected_doc_ids": ["sql_pgbouncer_connection_pooling"],
+    "expected_answer_points": ["ERR_POOL_EXHAUSTED_53300", "SHOW POOLS", "default_pool_size = 40", "reserve_pool_size = 10"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_008",
+    "question": "Why can JSONB index updates trigger sudden write latency spikes and how do you create indexes without blocking writes?",
+    "expected_doc_ids": ["sql_btree_vs_gin_indexing"],
+    "expected_answer_points": ["fastupdate", "gin_pending_list_limit", "CREATE INDEX CONCURRENTLY", "SHARE"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_009",
+    "question": "How do you stop users from seeing stale profile data right after writing when reads go to a PostgreSQL follower?",
+    "expected_doc_ids": ["sql_read_replica_replication_lag"],
+    "expected_answer_points": ["pg_current_wal_lsn()", "pg_last_wal_replay_lsn()", "primary", "250ms"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_010",
+    "question": "How do we retire 6-month-old telemetry tables to cold Parquet storage without blocking live inserts?",
+    "expected_doc_ids": ["sql_partitioning_time_series"],
+    "expected_answer_points": ["DETACH PARTITION", "CONCURRENTLY", "Parquet", "180 days"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_011",
+    "question": "What SLO thresholds trigger alert MODEL_ROLLBACK_ERR_RATE during a canary model deployment?",
+    "expected_doc_ids": ["ml_model_registry_canary"],
+    "expected_answer_points": ["p99_latency_ms <= 85ms", "error_rate < 0.005", "MODEL_ROLLBACK_ERR_RATE", "10 seconds"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_012",
+    "question": "What causes mismatches between features computed during offline training and online real-time inference?",
+    "expected_doc_ids": ["ml_feature_store_online_offline_skew"],
+    "expected_answer_points": ["Timezone", "Stale Online Aggregations", "Imputation", "skew_rate > 0.01"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_013",
+    "question": "What Triton dynamic batching and ONNX CPU thread settings prevent ERR_TRITON_QUEUE_TIMEOUT_429 and OpenMP thrashing?",
+    "expected_doc_ids": ["ml_triton_dynamic_batching"],
+    "expected_answer_points": ["max_queue_delay_microseconds: 4000", "preferred_batch_size: [8, 16, 32]", "intra_op_num_threads: 4", "model_warmup"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_014",
+    "question": "Which Population Stability Index threshold triggers automated model retraining, and what test checks embedding drift?",
+    "expected_doc_ids": ["ml_drift_detection_psi"],
+    "expected_answer_points": ["PSI > 0.25", "Kolmogorov-Smirnov", "p_value < 0.01", "entropy"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_015",
+    "question": "Under SEC-POL-014, what is the maximum workload OIDC token lifetime and what is required for break-glass elevation?",
+    "expected_doc_ids": ["sec_zero_trust_iam_policies"],
+    "expected_answer_points": ["15 minutes", "dual-party peer approval", "FIDO2", "2 hours"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_016",
+    "question": "How does automated 30-day secret rotation avoid dropping active application connections?",
+    "expected_doc_ids": ["sec_secrets_rotation_kms"],
+    "expected_answer_points": ["AWSCURRENT", "AWSPREVIOUS", "48-hour", "30 days"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_017",
+    "question": "What six fields are mandatory in SOC 2 structured JSON audit logs and how long are logs retained?",
+    "expected_doc_ids": ["sec_soc2_audit_logging"],
+    "expected_answer_points": ["actor_id", "trace_id", "source_ip", "action", "resource_arn", "outcome", "365 days", "6 years"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_018",
+    "question": "What traffic caps apply to authenticated clients vs anonymous IPs, and why are signed partner callbacks exempted from JS challenges?",
+    "expected_doc_ids": ["sec_api_rate_limiting_waf"],
+    "expected_answer_points": ["100 requests/second", "20 requests/second", "HMAC-SHA256", "X-Signature-256"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_019",
+    "question": "During a SEV-1 compromised pod incident, what forensic actions must happen before rotating AWSPREVIOUS secrets and terminating the workload?",
+    "expected_doc_ids": ["sec_incident_response_sev1", "sec_secrets_rotation_kms"],
+    "expected_answer_points": ["NetworkPolicy", "EBS volume snapshot", "memory dump", "AWSPREVIOUS"],
+    "difficulty": "multi_hop",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_020",
+    "question": "How do long-running analytical queries on a read replica cause primary table bloat, and what PostgreSQL timeout prevents dead tuple retention?",
+    "expected_doc_ids": ["sql_read_replica_replication_lag", "sql_postgres_mvcc_vacuum"],
+    "expected_answer_points": ["hot_standby_feedback = on", "table bloat", "idle_in_transaction_session_timeout", "VACUUM"],
+    "difficulty": "multi_hop",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_021",
+    "question": "Why can high-concurrency microservices hit connection exhaustion even with PgBouncer transaction mode if prepared statements or long failovers occur?",
+    "expected_doc_ids": ["sql_pgbouncer_connection_pooling", "cloud_multi_region_failover"],
+    "expected_answer_points": ["max_prepared_statements", "ERR_POOL_EXHAUSTED_53300", "X-Region-Failover-Mode", "connection pools"],
+    "difficulty": "multi_hop",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_022",
+    "question": "When a drift alert fires with PSI > 0.25, why must engineers check feature store skew_rate before kicking off a canary model rollout?",
+    "expected_doc_ids": ["ml_drift_detection_psi", "ml_feature_store_online_offline_skew"],
+    "expected_answer_points": ["PSI > 0.25", "skew_rate > 0.01", "DEGRADED", "blocks automated model retraining"],
+    "difficulty": "multi_hop",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_023",
+    "question": "How do Guaranteed pod memory QoS rules and container warmup payloads keep inference pods healthy during pressure and startup?",
+    "expected_doc_ids": ["cloud_k8s_autoscaling", "ml_triton_dynamic_batching"],
+    "expected_answer_points": ["requests.memory == limits.memory", "OOMKill", "model_warmup", "/v2/health/ready"],
+    "difficulty": "multi_hop",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_024",
+    "question": "Which security policies govern workload identity certificates/tokens in Envoy mTLS and cloud IAM federation, and what are their TTLs?",
+    "expected_doc_ids": ["cloud_service_mesh_mtls", "sec_zero_trust_iam_policies"],
+    "expected_answer_points": ["24-hour", "SPIFFE", "OIDC", "15 minutes"],
+    "difficulty": "multi_hop",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_025",
+    "question": "How do Spot node termination grace windows interact with Shadow and Canary model deployment rollout stability?",
+    "expected_doc_ids": ["cloud_finops_spot_nodes", "ml_model_registry_canary"],
+    "expected_answer_points": ["2-minute", "90 seconds", "25%", "p99_latency_ms <= 85ms"],
+    "difficulty": "multi_hop",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_026",
+    "question": "What audit logging and regulatory notification timelines apply when a break-glass elevation or leaked credential triggers a SEV-1 event?",
+    "expected_doc_ids": ["sec_soc2_audit_logging", "sec_incident_response_sev1"],
+    "expected_answer_points": ["< 60 seconds", "SIEM", "15 minutes", "24 hours", "GDPR 72-hour"],
+    "difficulty": "multi_hop",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_027",
+    "question": "How do covering indexes and declarative monthly partitioning both depend on clean PostgreSQL visibility or pruning configuration?",
+    "expected_doc_ids": ["sql_btree_vs_gin_indexing", "sql_partitioning_time_series"],
+    "expected_answer_points": ["INCLUDE", "visibility map", "autovacuum", "enable_partition_pruning = on"],
+    "difficulty": "multi_hop",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_028",
+    "question": "How are API gateway rate limits and Envoy circuit breakers configured to return fast errors instead of overloading upstream services?",
+    "expected_doc_ids": ["sec_api_rate_limiting_waf", "cloud_service_mesh_mtls"],
+    "expected_answer_points": ["429", "Retry-After", "http1MaxPendingRequests: 64", "503"],
+    "difficulty": "multi_hop",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_029",
+    "question": "What is the exact SLA financial penalty credit percentage for GraphQL federation downtime in Tier-0?",
+    "expected_doc_ids": [],
+    "expected_answer_points": [],
+    "difficulty": "unanswerable",
+    "is_unanswerable": true
+  },
+  {
+    "id": "eval_030",
+    "question": "Which Apache Kafka KRaft controller election timeout value is mandated for bare-metal Solaris hosts?",
+    "expected_doc_ids": [],
+    "expected_answer_points": [],
+    "difficulty": "unanswerable",
+    "is_unanswerable": true
+  },
+  {
+    "id": "eval_031",
+    "question": "What CUDA kernel version and NVLink topology are required for custom Triton FP4 quantization?",
+    "expected_doc_ids": [],
+    "expected_answer_points": [],
+    "difficulty": "unanswerable",
+    "is_unanswerable": true
+  },
+  {
+    "id": "eval_032",
+    "question": "What MySQL InnoDB buffer pool chunk size is recommended under SEC-POL-099?",
+    "expected_doc_ids": [],
+    "expected_answer_points": [],
+    "difficulty": "unanswerable",
+    "is_unanswerable": true
+  },
+  {
+    "id": "eval_033",
+    "question": "What annual budget cap per engineer is enforced for corporate MacBook hardware upgrades?",
+    "expected_doc_ids": [],
+    "expected_answer_points": [],
+    "difficulty": "unanswerable",
+    "is_unanswerable": true
+  },
+  {
+    "id": "eval_034",
+    "question": "Which Terraform state locking backend DynamoDB read capacity units are required for ClickHouse clusters?",
+    "expected_doc_ids": [],
+    "expected_answer_points": [],
+    "difficulty": "unanswerable",
+    "is_unanswerable": true
+  }
+]
