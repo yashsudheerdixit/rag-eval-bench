@@ -1,6 +1,6 @@
 # RAG-Eval-Bench: Automated Ablation Benchmark Report
 
-- **Generated (UTC):** `2026-12-06T22:42:28.346296+00:00`
+- **Generated (UTC):** `2026-12-06T23:00:57.680087+00:00`
 - **Dataset:** `34` queries (18 easy, 10 multi-hop, 6 unanswerable)
 - **Embedding Backend:** `tfidf_svd`
 - **Generation Provider:** `extractive_fallback`
@@ -9,10 +9,10 @@
 
 | Experiment | Recall@3 | Recall@5 | MRR | NDCG@5 | Ctx Prec | Faithfulness | Relevancy | Cit Acc | Abstain Acc | p95 (ms) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| BM25 Only (Fixed 256) | 0.946 | 1.000 | 1.000 | 0.977 | 0.969 | 1.000 | 0.739 | 1.000 | 1.000 | 2.1 |
-| Dense Vector Only (Fixed 256) | 0.982 | 1.000 | 1.000 | 0.981 | 0.975 | 1.000 | 0.754 | 1.000 | 1.000 | 6.2 |
-| Hybrid RRF (Fixed 256) | 0.964 | 1.000 | 1.000 | 0.983 | 0.985 | 1.000 | 0.753 | 1.000 | 1.000 | 6.5 |
-| Hybrid RRF + Rerank (Markdown 512) | 0.982 | 1.000 | 1.000 | 0.984 | 0.938 | 1.000 | 0.777 | 1.000 | 1.000 | 10.8 |
+| BM25 Only (Fixed 256) | 0.946 | 1.000 | 1.000 | 0.977 | 0.969 | 1.000 | 0.739 | 1.000 | 1.000 | 2.7 |
+| Dense Vector Only (Fixed 256) | 0.982 | 1.000 | 1.000 | 0.981 | 0.975 | 1.000 | 0.754 | 1.000 | 1.000 | 6.5 |
+| Hybrid RRF (Fixed 256) | 0.964 | 1.000 | 1.000 | 0.983 | 0.985 | 1.000 | 0.753 | 1.000 | 1.000 | 7.2 |
+| Hybrid RRF + Rerank (Markdown 512) | 0.982 | 1.000 | 1.000 | 0.984 | 0.938 | 1.000 | 0.777 | 1.000 | 1.000 | 11.6 |
 
 ## 2. Delta Summary (Best Hybrid+Rerank vs. BM25 Baseline)
 

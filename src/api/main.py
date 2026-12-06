@@ -7,6 +7,8 @@ from contextlib import asynccontextmanager
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import RedirectResponse
+from fastapi.staticfiles import StaticFiles
 
 from src import __version__
 from src.api.schemas import (
@@ -16,7 +18,7 @@ from src.api.schemas import (
     QueryResponse,
     RetrievedChunkPayload,
 )
-from src.config import AppConfig, load_config
+from src.config import PROJECT_ROOT, AppConfig, load_config
 from src.generation.engine import GroundedGenerator
 from src.retrieval.hybrid import HybridRetriever
 from src.retrieval.indexer import build_all_indexes
@@ -155,3 +157,12 @@ def get_benchmarks() -> BenchmarksResponse:
         provider=raw["provider"],
         experiments=compact_experiments,
     )
+
+
+_docs_dir = PROJECT_ROOT / "docs"
+if _docs_dir.exists():
+    app.mount("/ui", StaticFiles(directory=str(_docs_dir), html=True), name="ui")
+
+    @app.get("/", include_in_schema=False)
+    def root_redirect() -> RedirectResponse:
+        return RedirectResponse(url="/ui/")

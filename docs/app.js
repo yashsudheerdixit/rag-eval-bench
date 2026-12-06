@@ -1,3 +1,6 @@
+let APP_DATA = null;
+let ACTIVE_MODE = "hybrid_rrf_rerank";
+
 async function initDashboard() {
   const resp = await fetch("data/benchmark_metrics.json");
   if (!resp.ok) {
@@ -5,13 +8,14 @@ async function initDashboard() {
       "Failed to load data/benchmark_metrics.json. Run `python -m src.eval.run_benchmark` first.";
     return;
   }
-  const data = await resp.json();
-  renderMeta(data);
-  renderKPIs(data);
-  renderTable(data.experiments);
-  renderScatter(data.experiments);
-  renderDifficultyChart(data.experiments);
-  setupTraces(data.sample_traces);
+  APP_DATA = await resp.json();
+  renderMeta(APP_DATA);
+  renderKPIs(APP_DATA);
+  renderTable(APP_DATA.experiments);
+  renderScatter(APP_DATA.experiments);
+  renderDifficultyChart(APP_DATA.experiments);
+  initPlayground(APP_DATA);
+  setupTraces(APP_DATA);
 }
 
 function pct(val) {
@@ -24,7 +28,7 @@ function renderMeta(data) {
   strip.innerHTML = `
     <span><strong>Dataset:</strong> ${data.dataset_size} queries (${counts.easy || 0} easy, ${counts.multi_hop || 0} multi-hop, ${counts.unanswerable || 0} unanswerable)</span>
     <span><strong>Embeddings:</strong> <code>${data.embedding_backend}</code></span>
-    <span><strong>Provider:</strong> <code>${data.provider}</code></span>
+    <span><strong>Generator:</strong> <code>${data.provider}</code></span>
     <span><strong>Updated:</strong> ${new Date(data.generated_at).toLocaleString()}</span>
   `;
 }
@@ -37,30 +41,14 @@ function renderKPIs(data) {
   const b = baseline.summary;
 
   const cards = [
-    {
-      label: "Best Recall@5",
-      value: pct(s.recall_at_5),
-      sub: `${((s.recall_at_5 - b.recall_at_5) * 100).toFixed(1)} pts vs BM25`,
-    },
-    {
-      label: "Best MRR",
-      value: s.mrr.toFixed(3),
-      sub: `${(s.mrr - b.mrr >= 0 ? "+" : "")}${(s.mrr - b.mrr).toFixed(3)} vs BM25`,
-    },
-    {
-      label: "Faithfulness",
-      value: pct(s.faithfulness),
-      sub: `Citation Accuracy ${pct(s.citation_accuracy)}`,
-    },
-    {
-      label: "Abstention Accuracy",
-      value: pct(s.abstention_accuracy),
-      sub: `Hallucination Rate ${pct(s.hallucination_rate)}`,
-    },
+    { label: "Best Recall@5", value: pct(s.recall_at_5), sub: `Recall@3 ${pct(s.recall_at_3)} (vs ${pct(b.recall_at_3)} BM25)` },
+    { label: "Best MRR / NDCG@5", value: `${s.mrr.toFixed(3)} / ${s.ndcg_at_5.toFixed(3)}`, sub: `+${(s.ndcg_at_5 - b.ndcg_at_5).toFixed(3)} NDCG vs BM25` },
+    { label: "Faithfulness", value: pct(s.faithfulness), sub: `Citation Accuracy ${pct(s.citation_accuracy)}` },
+    { label: "Abstention Accuracy", value: pct(s.abstention_accuracy), sub: `Hallucination Rate ${pct(s.hallucination_rate)}` },
+    { label: "p95 Latency", value: `${s.p95_latency_ms.toFixed(1)} ms`, sub: `Mean ${s.mean_latency_ms.toFixed(1)} ms on CPU` },
   ];
 
-  const grid = document.getElementById("kpi-grid");
-  grid.innerHTML = cards
+  document.getElementById("kpi-grid").innerHTML = cards
     .map(
       (c) => `
       <div class="kpi-card">
@@ -70,6 +58,155 @@ function renderKPIs(data) {
       </div>`
     )
     .join("");
+}
+
+function initPlayground(data) {
+  const tracesByMode = data.traces_by_mode || {};
+  const defaultTraces = tracesByMode[ACTIVE_MODE] || data.sample_traces || [];
+  const select = document.getElementById("question-select");
+  const chipsContainer = document.getElementById("preset-chips");
+  const customInput = document.getElementById("custom-query-input");
+  const statusEl = document.getElementById("explorer-status");
+
+  select.innerHTML = defaultTraces
+    .map((t) => `<option value="${t.id}">[${t.difficulty}] ${t.id}: ${t.question}</option>`)
+    .join("");
+
+  const featuredIds = ["eval_007", "eval_001", "eval_021", "eval_024", "eval_029", "eval_031"];
+  const featured = defaultTraces.filter((t) => featuredIds.includes(t.id));
+  chipsContainer.innerHTML = featured
+    .map(
+      (t) =>
+        `<button class="preset-chip" data-id="${t.id}">${t.difficulty === "unanswerable" ? "🚫 " : ""}${t.id}: ${t.question.slice(0, 48)}...</button>`
+    )
+    .join("");
+
+  chipsContainer.querySelectorAll(".preset-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      select.value = chip.dataset.id;
+      customInput.value = "";
+      renderExplorerSelection();
+    });
+  });
+
+  document.querySelectorAll("#mode-selector .filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#mode-selector .filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      ACTIVE_MODE = btn.dataset.mode;
+      renderExplorerSelection();
+    });
+  });
+
+  select.addEventListener("change", () => {
+    customInput.value = "";
+    renderExplorerSelection();
+  });
+
+  document.getElementById("run-query-btn").addEventListener("click", renderExplorerSelection);
+
+  async function renderExplorerSelection() {
+    const useLocalApi = document.getElementById("use-local-api").checked;
+    const customText = customInput.value.trim();
+    const selectedId = select.value;
+    const modeTraces = tracesByMode[ACTIVE_MODE] || defaultTraces;
+
+    if (useLocalApi) {
+      const q = customText || (modeTraces.find((t) => t.id === selectedId) || {}).question || "";
+      statusEl.textContent = "Querying local FastAPI http://localhost:8000/query...";
+      try {
+        const res = await fetch("http://localhost:8000/query", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: q, mode: ACTIVE_MODE, top_k: 5 }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const payload = await res.json();
+        statusEl.textContent = `Live FastAPI response (${payload.provider}, ${payload.latency_ms} ms)`;
+        renderPlaygroundTrace({
+          id: "live_api",
+          difficulty: payload.abstained ? "unanswerable" : "live",
+          question: payload.question,
+          answer: payload.answer,
+          citations: payload.citations,
+          abstained: payload.abstained,
+          relevance_score: payload.relevance_score,
+          latency_ms: payload.latency_ms,
+          retrieved_snippets: payload.retrieved_chunks.slice(0, 3).map((c) => ({
+            chunk_id: c.chunk_id,
+            doc_id: c.doc_id,
+            section_title: c.section_title,
+            score: c.score,
+            text_preview: c.text.slice(0, 220),
+          })),
+        });
+        return;
+      } catch (err) {
+        statusEl.textContent = `Local FastAPI unreachable (${err.message}); showing benchmark trace fallback.`;
+      }
+    } else {
+      statusEl.textContent = `Static mode: viewing verified ${ACTIVE_MODE} benchmark trace`;
+    }
+
+    let trace = modeTraces.find((t) => t.id === selectedId) || modeTraces[0];
+    if (customText) {
+      const tokens = customText.toLowerCase().split(/\s+/).filter((w) => w.length > 2);
+      let best = null;
+      let bestScore = -1;
+      for (const cand of modeTraces) {
+        const hay = `${cand.question} ${cand.answer}`.toLowerCase();
+        const hits = tokens.filter((tok) => hay.includes(tok)).length;
+        if (hits > bestScore) {
+          bestScore = hits;
+          best = cand;
+        }
+      }
+      if (best && bestScore > 0) {
+        trace = best;
+        statusEl.textContent = `Matched closest verified trace (${best.id}) for "${customText}"`;
+      } else {
+        trace = modeTraces.find((t) => t.is_unanswerable) || trace;
+        statusEl.textContent = `No corpus match for "${customText}" — demonstrating abstention behavior`;
+      }
+    }
+    renderPlaygroundTrace(trace);
+  }
+
+  renderExplorerSelection();
+}
+
+function renderPlaygroundTrace(t) {
+  const out = document.getElementById("playground-output");
+  const snippets = (t.retrieved_snippets || [])
+    .map(
+      (s) => `
+      <div class="snippet-card">
+        <div class="snippet-head">
+          <span>${s.chunk_id}</span>
+          <span>score ${s.score}</span>
+        </div>
+        <div class="trace-meta" style="margin-bottom:0.35rem;">${s.section_title}</div>
+        <div>${s.text_preview}...</div>
+      </div>`
+    )
+    .join("");
+
+  out.innerHTML = `
+    <div class="trace-top">
+      <div>
+        <strong>${t.id}</strong>
+        <span class="pill pill-${t.difficulty}">${t.difficulty}</span>
+        ${t.abstained ? '<span class="pill pill-ok">Abstained Safely</span>' : '<span class="pill pill-ok">Grounded Answer</span>'}
+      </div>
+      <span class="trace-meta">Mode: <code>${ACTIVE_MODE}</code> | Relevance: <strong>${t.relevance_score}</strong> | Latency: <strong>${t.latency_ms} ms</strong></span>
+    </div>
+    <div class="trace-q">${t.question}</div>
+    <div class="trace-a">${t.answer}</div>
+    <div class="trace-meta">
+      <strong>Verified Citations:</strong> ${t.citations && t.citations.length ? t.citations.map((c) => `<code>${c}</code>`).join(" ") : "None (abstained)"}
+    </div>
+    <div class="snippet-grid">${snippets}</div>
+  `;
 }
 
 function renderTable(experiments) {
@@ -88,6 +225,7 @@ function renderTable(experiments) {
         <td><strong>${s.recall_at_5.toFixed(3)}</strong></td>
         <td>${s.mrr.toFixed(3)}</td>
         <td>${s.ndcg_at_5.toFixed(3)}</td>
+        <td>${s.context_precision.toFixed(3)}</td>
         <td>${s.faithfulness.toFixed(3)}</td>
         <td>${s.answer_relevancy.toFixed(3)}</td>
         <td>${s.citation_accuracy.toFixed(3)}</td>
@@ -107,7 +245,7 @@ function renderScatter(experiments) {
   const plotH = height - pad.top - pad.bottom;
 
   const maxLat = Math.max(...experiments.map((e) => e.summary.p95_latency_ms), 10) * 1.15;
-  const minR = Math.max(0, Math.min(...experiments.map((e) => e.summary.recall_at_5)) - 0.12);
+  const minR = Math.max(0.85, Math.min(...experiments.map((e) => e.summary.recall_at_5)) - 0.05);
   const maxR = 1.02;
   const colors = ["#94a3b8", "#60a5fa", "#fbbf24", "#2dd4bf"];
 
@@ -189,9 +327,11 @@ function renderDifficultyChart(experiments) {
     </svg>`;
 }
 
-function setupTraces(traces) {
+function setupTraces(data) {
+  const traces =
+    (data.traces_by_mode && data.traces_by_mode.hybrid_rrf_rerank) || data.sample_traces || [];
   const container = document.getElementById("traces-container");
-  const buttons = document.querySelectorAll(".filter-btn");
+  const buttons = document.querySelectorAll("#trace-filters .filter-btn");
 
   function draw(filterDiff) {
     const filtered =
@@ -206,7 +346,7 @@ function setupTraces(traces) {
             <span class="pill pill-${t.difficulty}">${t.difficulty}</span>
             ${t.abstained ? '<span class="pill pill-ok">Abstained</span>' : ""}
           </div>
-          <span class="trace-meta">Latency: ${t.latency_ms} ms | Faithfulness: ${t.metrics.faithfulness.toFixed(2)}</span>
+          <span class="trace-meta">Latency: ${t.latency_ms} ms | Faithfulness: ${t.metrics.faithfulness.toFixed(2)} | Relevancy: ${t.metrics.answer_relevancy.toFixed(2)}</span>
         </div>
         <div class="trace-q">${t.question}</div>
         <div class="trace-a">${t.answer}</div>

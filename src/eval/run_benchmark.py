@@ -319,14 +319,21 @@ def render_markdown_report(results: dict[str, Any]) -> str:
 
 
 def build_dashboard_payload(results: dict[str, Any]) -> dict[str, Any]:
-    """Export compact JSON payload consumed by the static docs/ benchmark dashboard."""
+    """Export dashboard JSON payload with full per-mode traces and summary metrics."""
     best_exp = results["experiments"][-1]
     sample_traces: list[dict[str, Any]] = []
     for diff in ("easy", "multi_hop", "unanswerable"):
         matching = [t for t in best_exp["traces"] if t["difficulty"] == diff]
         sample_traces.extend(matching[:3])
 
+    traces_by_mode = {
+        exp["mode"]: exp["traces"]
+        for exp in results["experiments"]
+    }
+
     return {
+        "project_title": "HybridRAG Bench",
+        "repo_name": "rag-eval-bench",
         "generated_at": results["generated_at"],
         "dataset_size": results["dataset_size"],
         "difficulty_counts": results["difficulty_counts"],
@@ -340,10 +347,12 @@ def build_dashboard_payload(results: dict[str, Any]) -> dict[str, Any]:
                 "index_profile": exp["index_profile"],
                 "summary": exp["summary"],
                 "by_difficulty": exp["by_difficulty"],
+                "worst_traces": exp["worst_traces"],
             }
             for exp in results["experiments"]
         ],
         "sample_traces": sample_traces,
+        "traces_by_mode": traces_by_mode,
     }
 
 

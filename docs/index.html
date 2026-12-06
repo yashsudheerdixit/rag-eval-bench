@@ -3,30 +3,87 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>rag-eval-bench — Hybrid RAG Evaluation Dashboard</title>
+  <title>HybridRAG Bench (rag-eval-bench) — Interactive RAG &amp; Evaluation Explorer</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="hero">
     <div class="container">
-      <div class="badge">Hybrid RAG + Automated Eval Harness</div>
-      <h1>rag-eval-bench</h1>
+      <div class="hero-top">
+        <div>
+          <div class="badge">Hybrid Retrieval + Grounded Citations + Eval Harness</div>
+          <h1>HybridRAG Bench <span class="repo-tag">rag-eval-bench</span></h1>
+        </div>
+        <div class="hero-links">
+          <a class="nav-pill" href="https://github.com/yashsudheerdixit/rag-eval-bench" target="_blank" rel="noopener">GitHub Repo</a>
+          <a class="nav-pill nav-pill-accent" href="#playground">Try Live Explorer</a>
+        </div>
+      </div>
       <p class="subtitle">
-        Controlled CPU-reproducible ablation of BM25, Dense Vector (ChromaDB), Reciprocal Rank Fusion (RRF), and Cross-Feature Reranking across 34 curated engineering Q&amp;A items.
+        A production RAG engineering system that searches internal technical docs using both <strong>keyword matching (BM25)</strong> and <strong>semantic vectors (ChromaDB)</strong>, fuses them with <strong>Reciprocal Rank Fusion (RRF) + Reranking</strong>, answers strictly with inline <code>[doc_id#chunk]</code> citations, and automatically refuses unanswerable questions to prevent hallucinations.
       </p>
       <div id="meta-strip" class="meta-strip">Loading benchmark metadata...</div>
     </div>
   </header>
 
   <main class="container">
-    <section class="kpi-grid" id="kpi-grid">
-      <!-- Populated dynamically -->
+    <section class="explainer-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Dual Search (Sparse + Dense)</h3>
+        <p><strong>BM25</strong> catches exact error codes &amp; policy IDs (e.g. <code>ERR_POOL_EXHAUSTED_53300</code>), while <strong>Dense Vectors</strong> catch paraphrased concepts.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>RRF Fusion &amp; Reranking</h3>
+        <p><strong>Reciprocal Rank Fusion</strong> merges rankings cleanly (<code>k=60</code>), then a <strong>Cross-Feature Reranker</strong> boosts section alignment with multi-doc diversity.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Abstention &amp; Grounded Citations</h3>
+        <p>If relevance falls below <code>0.28</code>, the engine abstains (<code>Insufficient context</code>). Otherwise every claim cites exact retrieved chunks.</p>
+      </div>
+    </section>
+
+    <section class="kpi-grid" id="kpi-grid"></section>
+
+    <section class="card" id="playground">
+      <div class="card-header">
+        <div>
+          <h2>Interactive RAG Explorer &amp; Mode Comparator</h2>
+          <span class="hint">Pick any benchmark question (or connect a local FastAPI server) to compare retrieval modes and citations</span>
+        </div>
+        <div class="mode-pills" id="mode-selector">
+          <button class="filter-btn" data-mode="bm25_only">BM25 Only</button>
+          <button class="filter-btn" data-mode="vector_only">Dense Vector</button>
+          <button class="filter-btn" data-mode="hybrid_rrf">Hybrid RRF</button>
+          <button class="filter-btn active" data-mode="hybrid_rrf_rerank">Hybrid RRF + Rerank</button>
+        </div>
+      </div>
+
+      <div class="playground-controls">
+        <div class="preset-row" id="preset-chips"></div>
+        <div class="query-bar">
+          <select id="question-select" aria-label="Select evaluation question"></select>
+          <input id="custom-query-input" type="text" placeholder="Or type keywords / connect local FastAPI at http://localhost:8000..." />
+          <button id="run-query-btn" class="primary-btn">Inspect Answer</button>
+        </div>
+        <div class="api-toggle-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="use-local-api" />
+            <span>Query live FastAPI backend (<code>http://localhost:8000/query</code>) when running locally</span>
+          </label>
+          <span id="explorer-status" class="hint">Static mode: browsing verified benchmark traces</span>
+        </div>
+      </div>
+
+      <div id="playground-output" class="playground-output"></div>
     </section>
 
     <section class="card">
       <div class="card-header">
-        <h2>Retrieval &amp; Grounding Ablation Matrix</h2>
-        <span class="hint">All modes evaluated on CPU with deterministic grounding &amp; abstention</span>
+        <h2>Retrieval &amp; Grounding Ablation Matrix (34 Queries)</h2>
+        <span class="hint">18 easy + 10 multi-hop + 6 unanswerable queries evaluated on CPU</span>
       </div>
       <div class="table-wrap">
         <table id="ablation-table">
@@ -39,6 +96,7 @@
               <th>Recall@5</th>
               <th>MRR</th>
               <th>NDCG@5</th>
+              <th>Ctx Prec</th>
               <th>Faithfulness</th>
               <th>Relevancy</th>
               <th>Cit Acc</th>
@@ -55,7 +113,7 @@
       <article class="card">
         <div class="card-header">
           <h2>p95 Latency vs. Recall@5</h2>
-          <span class="hint">Pareto frontier across retrieval modes</span>
+          <span class="hint">Speed vs. retrieval completeness across modes</span>
         </div>
         <div id="scatter-chart" class="chart-box"></div>
       </article>
@@ -71,12 +129,12 @@
 
     <section class="card">
       <div class="card-header">
-        <h2>Sample Grounded Q&amp;A Traces</h2>
+        <h2>All Benchmark Traces &amp; Failure Analysis</h2>
         <div class="filter-group" id="trace-filters">
-          <button class="filter-btn active" data-diff="all">All</button>
-          <button class="filter-btn" data-diff="easy">Easy</button>
-          <button class="filter-btn" data-diff="multi_hop">Multi-Hop</button>
-          <button class="filter-btn" data-diff="unanswerable">Unanswerable</button>
+          <button class="filter-btn active" data-diff="all">All (34)</button>
+          <button class="filter-btn" data-diff="easy">Easy (18)</button>
+          <button class="filter-btn" data-diff="multi_hop">Multi-Hop (10)</button>
+          <button class="filter-btn" data-diff="unanswerable">Unanswerable (6)</button>
         </div>
       </div>
       <div id="traces-container" class="traces-list"></div>
@@ -85,7 +143,7 @@
 
   <footer class="footer">
     <div class="container">
-      Generated from <code>docs/data/benchmark_metrics.json</code> via <code>python -m src.eval.run_benchmark</code>.
+      <strong>HybridRAG Bench</strong> (<code>rag-eval-bench</code>) — Generated from <code>docs/data/benchmark_metrics.json</code> via <code>python -m src.eval.run_benchmark</code>.
     </div>
   </footer>
 

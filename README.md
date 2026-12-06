@@ -1,6 +1,11 @@
-# rag-eval-bench
+# HybridRAG Bench (`rag-eval-bench`)
 
-Production-grade **Hybrid Retrieval-Augmented Generation (RAG)** pipeline combining **BM25 sparse lexical search**, **ChromaDB dense vector search**, **Reciprocal Rank Fusion (RRF)**, and **cross-feature reranking**, paired with a quantitative **automated evaluation harness**, **FastAPI serving layer**, and **static GitHub Pages benchmark dashboard**.
+[![CI](https://github.com/yashsudheerdixit/rag-eval-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/yashsudheerdixit/rag-eval-bench/actions/workflows/ci.yml)
+[![Live Dashboard](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2dd4bf?style=flat)](https://yashsudheerdixit.github.io/rag-eval-bench/)
+
+**Live Interactive Explorer & Benchmark Dashboard:** https://yashsudheerdixit.github.io/rag-eval-bench/
+
+Production-grade **Hybrid Retrieval-Augmented Generation (RAG)** pipeline combining **BM25 sparse lexical search**, **ChromaDB dense vector search**, **Reciprocal Rank Fusion (RRF)**, and **cross-feature reranking**, paired with a quantitative **automated evaluation harness**, **FastAPI serving layer**, and **interactive web UI** (`/ui` locally, GitHub Pages live).
 
 Designed to run **100% deterministically on CPU** with zero paid API keys or multi-GB model downloads required, while supporting live LLM generation via `GEMINI_API_KEY` or `GROQ_API_KEY` and optional ONNX embeddings via `fastembed`.
 
