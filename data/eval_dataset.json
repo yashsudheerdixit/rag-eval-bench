@@ -270,5 +270,85 @@
     "expected_answer_points": [],
     "difficulty": "unanswerable",
     "is_unanswerable": true
+  },
+  {
+    "id": "eval_035",
+    "question": "How do we stop stateless API workers from spawning thousands of direct Postgres processes and exhausting backend RAM?",
+    "expected_doc_ids": ["sql_pgbouncer_connection_pooling"],
+    "expected_answer_points": ["transaction", "default_pool_size = 40", "max_client_conn = 2000"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_036",
+    "question": "Why can JSONB index inserts suddenly stall p99 write latency and how can indexes be built online without locking DML?",
+    "expected_doc_ids": ["sql_btree_vs_gin_indexing"],
+    "expected_answer_points": ["fastupdate", "gin_pending_list_limit", "CREATE INDEX CONCURRENTLY"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_037",
+    "question": "What keeps newly started inference pods from failing readiness checks while lazy allocators and JIT warm up?",
+    "expected_doc_ids": ["ml_triton_dynamic_batching"],
+    "expected_answer_points": ["model_warmup", "/v2/health/ready", "10"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_038",
+    "question": "How does the platform prevent outdated user views right after a profile save when read traffic hits follower nodes?",
+    "expected_doc_ids": ["sql_read_replica_replication_lag"],
+    "expected_answer_points": ["pg_current_wal_lsn()", "pg_last_wal_replay_lsn()", "primary"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_039",
+    "question": "What stops a bad microservice deploy from ejecting every healthy endpoint in the mesh at once?",
+    "expected_doc_ids": ["cloud_service_mesh_mtls"],
+    "expected_answer_points": ["max_ejection_percent: 50%", "consecutive_5xx: 5", "base_ejection_time: 30s"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_040",
+    "question": "How do we detect silent ML accuracy degradation before delayed fraud or credit risk ground-truth labels arrive?",
+    "expected_doc_ids": ["ml_drift_detection_psi"],
+    "expected_answer_points": ["confidence entropy", "PPR", "skew_rate"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_041",
+    "question": "What safeguards prevent compromised cloud hosts or root users from altering historical security logs?",
+    "expected_doc_ids": ["sec_soc2_audit_logging"],
+    "expected_answer_points": ["WORM", "S3 Object Lock", "365 days", "6 years"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_042",
+    "question": "How do batch pipelines handle sudden cloud VM reclamation notices without losing in-progress work?",
+    "expected_doc_ids": ["cloud_finops_spot_nodes"],
+    "expected_answer_points": ["2-minute", "SIGTERM", "90 seconds", "25%"],
+    "difficulty": "easy",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_043",
+    "question": "How do long analytical queries on followers interact with primary tuple cleanup and vacuum dead-row retention?",
+    "expected_doc_ids": ["sql_read_replica_replication_lag", "sql_postgres_mvcc_vacuum"],
+    "expected_answer_points": ["hot_standby_feedback", "table bloat", "idle_in_transaction_session_timeout"],
+    "difficulty": "multi_hop",
+    "is_unanswerable": false
+  },
+  {
+    "id": "eval_044",
+    "question": "What token lifetimes and dual-version rotation overlap windows protect credentials across workload federation and Secrets Manager?",
+    "expected_doc_ids": ["sec_zero_trust_iam_policies", "sec_secrets_rotation_kms"],
+    "expected_answer_points": ["15 minutes", "30 days", "48-hour", "AWSPREVIOUS"],
+    "difficulty": "multi_hop",
+    "is_unanswerable": false
   }
 ]

@@ -190,7 +190,7 @@ class CrossFeatureReranker:
             best_adj = -1.0
             for idx, cand in enumerate(remaining):
                 seen = doc_counts.get(cand.chunk.metadata.doc_id, 0)
-                adj = cand.score * (0.80**seen)
+                adj = cand.score * (0.92**seen)
                 if adj > best_adj:
                     best_adj = adj
                     best_idx = idx

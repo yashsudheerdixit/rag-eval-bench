@@ -33,16 +33,16 @@ flowchart LR
 
 ---
 
-## Measured Benchmark Results (34-Query Golden Eval Set)
+## Measured Benchmark Results (44-Query Golden Eval Set)
 
-Evaluated across `18` `easy`, `10` `multi_hop`, and `6` `unanswerable` queries (`data/eval_dataset.json`) using deterministic CPU retrieval (`tfidf_svd` + `ChromaDB`) and `extractive_fallback` generation (`python -m src.eval.run_benchmark`):
+Evaluated across `26` `easy`, `12` `multi_hop`, and `6` `unanswerable` queries (`data/eval_dataset.json`) using deterministic CPU retrieval (`tfidf_svd` + `ChromaDB`) and `extractive_fallback` generation (`python -m src.eval.run_benchmark`):
 
 | Configuration | Recall@3 | Recall@5 | MRR | NDCG@5 | Context Precision | Faithfulness | Answer Relevancy | Citation Acc | Abstention Acc | p95 Latency (ms) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **BM25 Only (Fixed 256)** | 0.946 | 1.000 | 1.000 | 0.977 | 0.969 | 1.000 | 0.739 | 1.000 | 1.000 | 2.3 |
-| **Dense Vector Only (Fixed 256)** | 0.982 | 1.000 | 1.000 | 0.981 | 0.975 | 1.000 | 0.754 | 1.000 | 1.000 | 6.1 |
-| **Hybrid RRF (Fixed 256)** | 0.964 | 1.000 | 1.000 | 0.983 | 0.985 | 1.000 | 0.753 | 1.000 | 1.000 | 6.4 |
-| **Hybrid RRF + Rerank (Markdown 512)** | **0.982** | **1.000** | **1.000** | **0.984** | 0.938 | **1.000** | **0.777** | **1.000** | **1.000** | 12.9 |
+| **BM25 Only (Fixed 256)** | 0.961 | 1.000 | 1.000 | 0.981 | 0.948 | 1.000 | 0.740 | 1.000 | 1.000 | 2.4 |
+| **Dense Vector Only (Fixed 256)** | **0.987** | 1.000 | 0.987 | 0.974 | **0.971** | 1.000 | 0.752 | 1.000 | 1.000 | 6.4 |
+| **Hybrid RRF (Fixed 256)** | 0.974 | 1.000 | 0.987 | 0.975 | 0.966 | 1.000 | 0.751 | 1.000 | 1.000 | 6.7 |
+| **Hybrid RRF + Rerank (Markdown 512)** | 0.974 | **1.000** | 0.987 | 0.978 | 0.942 | **1.000** | **0.775** | **1.000** | **1.000** | 10.8 |
 
 Full generated artifacts:
 - JSON trace & metric dump: [`reports/benchmark_results.json`](reports/benchmark_results.json)
@@ -129,7 +129,9 @@ pytest tests/ -v
 ## Local Deterministic Mode vs. Live LLM / FastEmbed Modes
 
 - **Default CPU/CI Mode (Zero Secrets, Zero Model Downloads):**
-  - Dense retrieval uses `TfidfSvdEmbedder` (TF-IDF bigrams + `TruncatedSVD` L2-normalized vectors persisted in ChromaDB). It runs deterministically in `< 15ms` p95 on CPU.
-  - Generation uses `ExtractiveFallbackProvider`, which selects high-overlap non-redundant sentences from retrieved chunks and attaches exact `[doc_id#chunk]` citations. Note that extractive synthesis is naturally bounded by verbatim sentence selection (e.g., summarizing 6 separate bullet items into 3–4 sentences scores lower on exhaustive point recall than an abstractive LLM, as reflected in the `Answer Relevancy` metric of `0.777`).
+  - Dense retrieval uses `TfidfSvdEmbedder` (28-dim TF-IDF bigrams + `TruncatedSVD` L2-normalized LSA vectors persisted in ChromaDB), and `CrossFeatureReranker` uses deterministic lexical-semantic feature scoring with mild per-document diversity decay (`0.92**seen`).
+  - Pre-generation abstention (`assess_context_relevance`) is a deterministic lexical/entity pre-filter rather than a neural NLI verifier.
+  - Generation defaults to `ExtractiveFallbackProvider`, which selects high-overlap verbatim sentences from retrieved chunks with inline `[doc_id#chunk]` citations. Because it copies directly from retrieved chunks, `Faithfulness` and `Citation Accuracy` are `1.000` by construction in fallback mode, while `Answer Relevancy` (`0.775`) reflects extractive coverage limits compared to abstractive synthesis.
+  - On a 18-document corpus with `top_k=5`, BM25 alone already achieves `1.000` Recall@5; Dense Vector (`0.987` Recall@3) and Hybrid RRF + Markdown 512 (`0.775` Answer Relevancy) lift top-3 hit rate and section completeness.
 - **Live LLM Mode:** Set `GEMINI_API_KEY` or `GROQ_API_KEY` in `.env` (see `.env.example`). `GroundedGenerator` automatically upgrades to `GeminiProvider` or `GroqProvider` while preserving the same relevance abstention gate and `[doc_id#chunk]` citation validator, falling back gracefully if an API call fails.
 - **Neural Embeddings Mode:** Install `pip install -e ".[embeddings]"` and set `RAG_EMBEDDING_BACKEND=fastembed` to index with `BAAI/bge-small-en-v1.5`.
