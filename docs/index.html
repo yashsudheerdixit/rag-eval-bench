@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rag-eval-bench — Hybrid RAG Evaluation Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">Hybrid RAG + Automated Eval Harness</div>
+      <h1>rag-eval-bench</h1>
+      <p class="subtitle">
+        Controlled CPU-reproducible ablation of BM25, Dense Vector (ChromaDB), Reciprocal Rank Fusion (RRF), and Cross-Feature Reranking across 34 curated engineering Q&amp;A items.
+      </p>
+      <div id="meta-strip" class="meta-strip">Loading benchmark metadata...</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" id="kpi-grid">
+      <!-- Populated dynamically -->
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Retrieval &amp; Grounding Ablation Matrix</h2>
+        <span class="hint">All modes evaluated on CPU with deterministic grounding &amp; abstention</span>
+      </div>
+      <div class="table-wrap">
+        <table id="ablation-table">
+          <thead>
+            <tr>
+              <th>Configuration</th>
+              <th>Mode</th>
+              <th>Chunking</th>
+              <th>Recall@3</th>
+              <th>Recall@5</th>
+              <th>MRR</th>
+              <th>NDCG@5</th>
+              <th>Faithfulness</th>
+              <th>Relevancy</th>
+              <th>Cit Acc</th>
+              <th>Abstain Acc</th>
+              <th>p95 (ms)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-two">
+      <article class="card">
+        <div class="card-header">
+          <h2>p95 Latency vs. Recall@5</h2>
+          <span class="hint">Pareto frontier across retrieval modes</span>
+        </div>
+        <div id="scatter-chart" class="chart-box"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2>Difficulty Breakdown</h2>
+          <span class="hint">Easy vs. Multi-Hop Recall@5 &amp; Unanswerable Abstention</span>
+        </div>
+        <div id="difficulty-chart" class="chart-box"></div>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Sample Grounded Q&amp;A Traces</h2>
+        <div class="filter-group" id="trace-filters">
+          <button class="filter-btn active" data-diff="all">All</button>
+          <button class="filter-btn" data-diff="easy">Easy</button>
+          <button class="filter-btn" data-diff="multi_hop">Multi-Hop</button>
+          <button class="filter-btn" data-diff="unanswerable">Unanswerable</button>
+        </div>
+      </div>
+      <div id="traces-container" class="traces-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Generated from <code>docs/data/benchmark_metrics.json</code> via <code>python -m src.eval.run_benchmark</code>.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

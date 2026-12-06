@@ -1,0 +1,750 @@
+{
+  "generated_at": "2026-12-06T22:42:28.346296+00:00",
+  "dataset_size": 34,
+  "difficulty_counts": {
+    "easy": 18,
+    "multi_hop": 10,
+    "unanswerable": 6
+  },
+  "embedding_backend": "tfidf_svd",
+  "provider": "extractive_fallback",
+  "experiments": [
+    {
+      "name": "bm25_only_256",
+      "label": "BM25 Only (Fixed 256)",
+      "mode": "bm25_only",
+      "index_profile": "fixed_256",
+      "summary": {
+        "recall_at_3": 0.9464,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.9773,
+        "context_precision": 0.9686,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7391,
+        "citation_accuracy": 1.0,
+        "abstention_accuracy": 1.0,
+        "unanswerable_recall": 1.0,
+        "false_abstention_rate": 0.0,
+        "hallucination_rate": 0.0,
+        "mean_latency_ms": 1.58,
+        "p95_latency_ms": 2.09
+      },
+      "by_difficulty": {
+        "easy": {
+          "count": 18,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.6861
+        },
+        "multi_hop": {
+          "count": 10,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.678
+        },
+        "unanswerable": {
+          "count": 6,
+          "abstention_accuracy": 1.0,
+          "faithfulness": 1.0
+        }
+      }
+    },
+    {
+      "name": "vector_only_256",
+      "label": "Dense Vector Only (Fixed 256)",
+      "mode": "vector_only",
+      "index_profile": "fixed_256",
+      "summary": {
+        "recall_at_3": 0.9821,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.9813,
+        "context_precision": 0.9751,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7545,
+        "citation_accuracy": 1.0,
+        "abstention_accuracy": 1.0,
+        "unanswerable_recall": 1.0,
+        "false_abstention_rate": 0.0,
+        "hallucination_rate": 0.0,
+        "mean_latency_ms": 5.7,
+        "p95_latency_ms": 6.15
+      },
+      "by_difficulty": {
+        "easy": {
+          "count": 18,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7055
+        },
+        "multi_hop": {
+          "count": 10,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.6955
+        },
+        "unanswerable": {
+          "count": 6,
+          "abstention_accuracy": 1.0,
+          "faithfulness": 1.0
+        }
+      }
+    },
+    {
+      "name": "hybrid_rrf_256",
+      "label": "Hybrid RRF (Fixed 256)",
+      "mode": "hybrid_rrf",
+      "index_profile": "fixed_256",
+      "summary": {
+        "recall_at_3": 0.9643,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.9826,
+        "context_precision": 0.9853,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7535,
+        "citation_accuracy": 1.0,
+        "abstention_accuracy": 1.0,
+        "unanswerable_recall": 1.0,
+        "false_abstention_rate": 0.0,
+        "hallucination_rate": 0.0,
+        "mean_latency_ms": 5.22,
+        "p95_latency_ms": 6.5
+      },
+      "by_difficulty": {
+        "easy": {
+          "count": 18,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7133
+        },
+        "multi_hop": {
+          "count": 10,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.678
+        },
+        "unanswerable": {
+          "count": 6,
+          "abstention_accuracy": 1.0,
+          "faithfulness": 1.0
+        }
+      }
+    },
+    {
+      "name": "hybrid_rrf_rerank_512",
+      "label": "Hybrid RRF + Rerank (Markdown 512)",
+      "mode": "hybrid_rrf_rerank",
+      "index_profile": "markdown_512",
+      "summary": {
+        "recall_at_3": 0.9821,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.9841,
+        "context_precision": 0.9381,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.777,
+        "citation_accuracy": 1.0,
+        "abstention_accuracy": 1.0,
+        "unanswerable_recall": 1.0,
+        "false_abstention_rate": 0.0,
+        "hallucination_rate": 0.0,
+        "mean_latency_ms": 10.33,
+        "p95_latency_ms": 10.78
+      },
+      "by_difficulty": {
+        "easy": {
+          "count": 18,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7325
+        },
+        "multi_hop": {
+          "count": 10,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7235
+        },
+        "unanswerable": {
+          "count": 6,
+          "abstention_accuracy": 1.0,
+          "faithfulness": 1.0
+        }
+      }
+    }
+  ],
+  "sample_traces": [
+    {
+      "id": "eval_001",
+      "question": "How does the platform prevent a promoted backup region from fighting an isolated old writer during failover?",
+      "difficulty": "easy",
+      "is_unanswerable": false,
+      "expected_doc_ids": [
+        "cloud_multi_region_failover"
+      ],
+      "retrieved_doc_ids": [
+        "cloud_multi_region_failover",
+        "cloud_k8s_autoscaling",
+        "sql_postgres_mvcc_vacuum",
+        "sql_read_replica_replication_lag",
+        "ml_model_registry_canary"
+      ],
+      "retrieved_chunk_ids": [
+        "cloud_multi_region_failover#0",
+        "cloud_k8s_autoscaling#0",
+        "sql_postgres_mvcc_vacuum#1",
+        "sql_read_replica_replication_lag#0",
+        "ml_model_registry_canary#0"
+      ],
+      "retrieved_snippets": [
+        {
+          "chunk_id": "cloud_multi_region_failover#0",
+          "doc_id": "cloud_multi_region_failover",
+          "section_title": "Multi-Region Failover Architecture > Overview / Multi-Region Failover Architecture > Recovery Objectives and Health Checks / Multi-Region Failover Architecture > Split-Brain Prevention and Fencing / Multi-Region Failover Architecture > Post-Failover Verification",
+          "score": 0.6457,
+          "text_preview": "# Multi-Region Failover Architecture\n\n## Overview\nProduction Tier-1 services run across two primary cloud regions (`us-east-1` primary, `us-west-2` standby) using an active-passive control plane and active-active statele"
+        },
+        {
+          "chunk_id": "cloud_k8s_autoscaling#0",
+          "doc_id": "cloud_k8s_autoscaling",
+          "section_title": "Kubernetes Workload Autoscaling and Node Provisioning > Horizontal Pod Autoscaler (HPA v2) / Kubernetes Workload Autoscaling and Node Provisioning > Disruption Budgets and Placement",
+          "score": 0.4577,
+          "text_preview": "# Kubernetes Workload Autoscaling and Node Provisioning\n\n## Horizontal Pod Autoscaler (HPA v2)\nStateless microservices scale horizontally using Kubernetes `autoscaling/v2` based on CPU utilization (`targetAverageUtilizat"
+        },
+        {
+          "chunk_id": "sql_postgres_mvcc_vacuum#1",
+          "doc_id": "sql_postgres_mvcc_vacuum",
+          "section_title": "PostgreSQL MVCC, Table Bloat, and Autovacuum Tuning > Tuning Autovacuum for High-Churn Tables / PostgreSQL MVCC, Table Bloat, and Autovacuum Tuning > Transaction ID (XID) Wraparound Protection / PostgreSQL MVCC, Table Bloat, and Autovacuum Tuning > Long-Running Transactions and Lock Safety",
+          "score": 0.4551,
+          "text_preview": "## Tuning Autovacuum for High-Churn Tables\nDefault PostgreSQL autovacuum settings (`autovacuum_vacuum_scale_factor = 0.2`, `autovacuum_vacuum_cost_limit = 200`) are too conservative for multi-million-row OLTP tables, cau"
+        }
+      ],
+      "answer": "Failover triggers only after `3` consecutive failures (`30 seconds` sustained outage) to prevent flapping during transient packet loss [cloud_multi_region_failover#0]. Edge gateways inject `X-Region-Failover-Mode: promoted-standby` so downstream microservices bypass stale local caches and re-establish connection pools [cloud_multi_region_failover#0]. Database writes are anchored to a single writer region at any instant to avoid distributed write conflicts [cloud_multi_region_failover#0]. Promoting a standby region while the old primary still accepts writes causes catastrophic divergence [cloud_multi_region_failover#0].",
+      "citations": [
+        "cloud_multi_region_failover#0"
+      ],
+      "abstained": false,
+      "relevance_score": 0.5833,
+      "latency_ms": 42.759,
+      "metrics": {
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "context_precision": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7667,
+        "citation_accuracy": 1.0
+      }
+    },
+    {
+      "id": "eval_002",
+      "question": "How long should the horizontal pod autoscaler wait before removing pods to avoid thrashing during spiky load?",
+      "difficulty": "easy",
+      "is_unanswerable": false,
+      "expected_doc_ids": [
+        "cloud_k8s_autoscaling"
+      ],
+      "retrieved_doc_ids": [
+        "cloud_k8s_autoscaling",
+        "ml_triton_dynamic_batching",
+        "cloud_multi_region_failover",
+        "cloud_finops_spot_nodes",
+        "sql_pgbouncer_connection_pooling"
+      ],
+      "retrieved_chunk_ids": [
+        "cloud_k8s_autoscaling#0",
+        "ml_triton_dynamic_batching#0",
+        "cloud_multi_region_failover#0",
+        "cloud_finops_spot_nodes#0",
+        "sql_pgbouncer_connection_pooling#1"
+      ],
+      "retrieved_snippets": [
+        {
+          "chunk_id": "cloud_k8s_autoscaling#0",
+          "doc_id": "cloud_k8s_autoscaling",
+          "section_title": "Kubernetes Workload Autoscaling and Node Provisioning > Horizontal Pod Autoscaler (HPA v2) / Kubernetes Workload Autoscaling and Node Provisioning > Disruption Budgets and Placement",
+          "score": 0.7378,
+          "text_preview": "# Kubernetes Workload Autoscaling and Node Provisioning\n\n## Horizontal Pod Autoscaler (HPA v2)\nStateless microservices scale horizontally using Kubernetes `autoscaling/v2` based on CPU utilization (`targetAverageUtilizat"
+        },
+        {
+          "chunk_id": "ml_triton_dynamic_batching#0",
+          "doc_id": "ml_triton_dynamic_batching",
+          "section_title": "Inference Serving with Triton Dynamic Batching and ONNX Runtime > Dynamic Batching Configuration / Inference Serving with Triton Dynamic Batching and ONNX Runtime > CPU Threading and Memory Pinning / Inference Serving with Triton Dynamic Batching and ONNX Runtime > Queue Backpressure and Warmup",
+          "score": 0.4978,
+          "text_preview": "# Inference Serving with Triton Dynamic Batching and ONNX Runtime\n\n## Dynamic Batching Configuration\nFor transformer encoders and tabular GBDT/MLP models served via NVIDIA Triton Inference Server, dynamic batching groups"
+        },
+        {
+          "chunk_id": "cloud_multi_region_failover#0",
+          "doc_id": "cloud_multi_region_failover",
+          "section_title": "Multi-Region Failover Architecture > Overview / Multi-Region Failover Architecture > Recovery Objectives and Health Checks / Multi-Region Failover Architecture > Split-Brain Prevention and Fencing / Multi-Region Failover Architecture > Post-Failover Verification",
+          "score": 0.4676,
+          "text_preview": "# Multi-Region Failover Architecture\n\n## Overview\nProduction Tier-1 services run across two primary cloud regions (`us-east-1` primary, `us-west-2` standby) using an active-passive control plane and active-active statele"
+        }
+      ],
+      "answer": "Configure `behavior.scaleDown.stabilizationWindowSeconds: 300` (5-minute cooldown before removing pods) [cloud_k8s_autoscaling#0]. Scale-up uses `stabilizationWindowSeconds: 15` with a `100%` pod doubling allowance during flash spikes [cloud_k8s_autoscaling#0]. If upstream burst traffic saturates the scheduler queue beyond `max_queue_size: 256` or requests wait longer than `queue_timeout_ms: 50`, Triton rejects excess requests fast with `ERR_TRITON_QUEUE_TIMEOUT_429` (mapped to HTTP `429`) so upstream API gateways can shed load or route to a fallback heuristic [ml_triton_dynamic_batching#0]. Pods must finish in-flight requests or checkpoint batch state within `90 seconds` before `SIGKILL` [cloud_finops_spot_nodes#0].",
+      "citations": [
+        "cloud_k8s_autoscaling#0",
+        "ml_triton_dynamic_batching#0",
+        "cloud_finops_spot_nodes#0"
+      ],
+      "abstained": false,
+      "relevance_score": 0.7429,
+      "latency_ms": 9.926,
+      "metrics": {
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "context_precision": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.825,
+        "citation_accuracy": 1.0
+      }
+    },
+    {
+      "id": "eval_003",
+      "question": "Why do containers fail with exit code 137 versus suffering high tail latency while CPU looks low?",
+      "difficulty": "easy",
+      "is_unanswerable": false,
+      "expected_doc_ids": [
+        "cloud_k8s_autoscaling"
+      ],
+      "retrieved_doc_ids": [
+        "cloud_k8s_autoscaling",
+        "ml_triton_dynamic_batching",
+        "sec_soc2_audit_logging",
+        "sql_pgbouncer_connection_pooling",
+        "sec_incident_response_sev1"
+      ],
+      "retrieved_chunk_ids": [
+        "cloud_k8s_autoscaling#1",
+        "ml_triton_dynamic_batching#0",
+        "sec_soc2_audit_logging#0",
+        "sql_pgbouncer_connection_pooling#1",
+        "sec_incident_response_sev1#1"
+      ],
+      "retrieved_snippets": [
+        {
+          "chunk_id": "cloud_k8s_autoscaling#1",
+          "doc_id": "cloud_k8s_autoscaling",
+          "section_title": "Kubernetes Workload Autoscaling and Node Provisioning > Diagnosing CPU Throttling vs. OOMKills / Kubernetes Workload Autoscaling and Node Provisioning > Karpenter Node Provisioning",
+          "score": 0.6802,
+          "text_preview": "## Diagnosing CPU Throttling vs. OOMKills\n- **CPU Throttling:** Caused by overly tight `resources.limits.cpu`. Symptoms include elevated tail latency (`p99`) while average CPU appears below `70%`. Remove hard CPU limits "
+        },
+        {
+          "chunk_id": "ml_triton_dynamic_batching#0",
+          "doc_id": "ml_triton_dynamic_batching",
+          "section_title": "Inference Serving with Triton Dynamic Batching and ONNX Runtime > Dynamic Batching Configuration / Inference Serving with Triton Dynamic Batching and ONNX Runtime > CPU Threading and Memory Pinning / Inference Serving with Triton Dynamic Batching and ONNX Runtime > Queue Backpressure and Warmup",
+          "score": 0.5326,
+          "text_preview": "# Inference Serving with Triton Dynamic Batching and ONNX Runtime\n\n## Dynamic Batching Configuration\nFor transformer encoders and tabular GBDT/MLP models served via NVIDIA Triton Inference Server, dynamic batching groups"
+        },
+        {
+          "chunk_id": "sec_soc2_audit_logging#0",
+          "doc_id": "sec_soc2_audit_logging",
+          "section_title": "SOC 2 Immutable Audit Logging and SIEM Ingestion (SEC-POL-031) > Tamper-Evident Log Retention / SOC 2 Immutable Audit Logging and SIEM Ingestion (SEC-POL-031) > Mandatory Structured JSON Schema / SOC 2 Immutable Audit Logging and SIEM Ingestion (SEC-POL-031) > PII Redaction and SIEM Alert Latency",
+          "score": 0.453,
+          "text_preview": "# SOC 2 Immutable Audit Logging and SIEM Ingestion (SEC-POL-031)\n\n## Tamper-Evident Log Retention\nPolicy `SEC-POL-031` mandates immutable audit logging for all authentication events, IAM role assumptions, database schema"
+        }
+      ],
+      "answer": "**Memory OOMKill (Exit Code 137):** Triggered when container RSS + page cache exceeds `limits.memory` [cloud_k8s_autoscaling#1]. Symptoms include elevated tail latency (`p99`) while average CPU appears below `70%` [cloud_k8s_autoscaling#1]. Remove hard CPU limits on latency-sensitive Go/Python APIs while keeping `requests.cpu` accurate for scheduler packing [cloud_k8s_autoscaling#1]. **CPU Throttling:** Caused by overly tight `resources.limits.cpu` [cloud_k8s_autoscaling#1].",
+      "citations": [
+        "cloud_k8s_autoscaling#1"
+      ],
+      "abstained": false,
+      "relevance_score": 0.58,
+      "latency_ms": 9.268,
+      "metrics": {
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "context_precision": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "citation_accuracy": 1.0
+      }
+    },
+    {
+      "id": "eval_019",
+      "question": "During a SEV-1 compromised pod incident, what forensic actions must happen before rotating AWSPREVIOUS secrets and terminating the workload?",
+      "difficulty": "multi_hop",
+      "is_unanswerable": false,
+      "expected_doc_ids": [
+        "sec_incident_response_sev1",
+        "sec_secrets_rotation_kms"
+      ],
+      "retrieved_doc_ids": [
+        "sec_incident_response_sev1",
+        "cloud_k8s_autoscaling",
+        "sec_secrets_rotation_kms",
+        "sec_soc2_audit_logging",
+        "sec_zero_trust_iam_policies"
+      ],
+      "retrieved_chunk_ids": [
+        "sec_incident_response_sev1#1",
+        "cloud_k8s_autoscaling#0",
+        "sec_secrets_rotation_kms#0",
+        "sec_soc2_audit_logging#0",
+        "sec_zero_trust_iam_policies#0"
+      ],
+      "retrieved_snippets": [
+        {
+          "chunk_id": "sec_incident_response_sev1#1",
+          "doc_id": "sec_incident_response_sev1",
+          "section_title": "SEV-1 Security Incident Response Runbook (SEC-POL-055) > Containment vs. Evidence Preservation / SEV-1 Security Incident Response Runbook (SEC-POL-055) > Regulatory Notification and Postmortem",
+          "score": 0.7211,
+          "text_preview": "## Containment vs. Evidence Preservation\nDo NOT immediately `kubectl delete pod` or terminate a compromised VM before preserving volatile forensic state\u2014doing so destroys memory artifacts, network socket tables, and cont"
+        },
+        {
+          "chunk_id": "cloud_k8s_autoscaling#0",
+          "doc_id": "cloud_k8s_autoscaling",
+          "section_title": "Kubernetes Workload Autoscaling and Node Provisioning > Horizontal Pod Autoscaler (HPA v2) / Kubernetes Workload Autoscaling and Node Provisioning > Disruption Budgets and Placement",
+          "score": 0.5144,
+          "text_preview": "# Kubernetes Workload Autoscaling and Node Provisioning\n\n## Horizontal Pod Autoscaler (HPA v2)\nStateless microservices scale horizontally using Kubernetes `autoscaling/v2` based on CPU utilization (`targetAverageUtilizat"
+        },
+        {
+          "chunk_id": "sec_secrets_rotation_kms#0",
+          "doc_id": "sec_secrets_rotation_kms",
+          "section_title": "Secrets Management, KMS Encryption, and Key Rotation (SEC-POL-022) > Envelope Encryption and KMS Standards / Secrets Management, KMS Encryption, and Key Rotation (SEC-POL-022) > Automated 30-Day Secret Rotation / Secrets Management, KMS Encryption, and Key Rotation (SEC-POL-022) > Secret Hygiene and Pre-Commit Controls",
+          "score": 0.5033,
+          "text_preview": "# Secrets Management, KMS Encryption, and Key Rotation (SEC-POL-022)\n\n## Envelope Encryption and KMS Standards\nPer policy `SEC-POL-022`, all sensitive customer data at rest uses envelope encryption backed by hardware-bac"
+        }
+      ],
+      "answer": "Every `SEV-1` incident requires a **blameless postmortem** published within `5 business days` containing root cause, timeline, detection gaps, and tracked remediation tickets [sec_incident_response_sev1#1]. Rotate any IAM credentials, OIDC tokens, or database secrets (`AWSPREVIOUS` immediate revocation) accessible to the compromised workload [sec_incident_response_sev1#1]. Once verified, it promotes the new secret to `AWSCURRENT` while keeping the prior secret valid under `AWSPREVIOUS` for a `48-hour` overlap window so active application pods reload gracefully without failed authentication [sec_secrets_rotation_kms#0]. After `48 hours`, `AWSPREVIOUS` is revoked [sec_secrets_rotation_kms#0].",
+      "citations": [
+        "sec_incident_response_sev1#1",
+        "sec_secrets_rotation_kms#0"
+      ],
+      "abstained": false,
+      "relevance_score": 0.7676,
+      "latency_ms": 10.206,
+      "metrics": {
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.9197,
+        "context_precision": 0.8333,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.475,
+        "citation_accuracy": 1.0
+      }
+    },
+    {
+      "id": "eval_020",
+      "question": "How do long-running analytical queries on a read replica cause primary table bloat, and what PostgreSQL timeout prevents dead tuple retention?",
+      "difficulty": "multi_hop",
+      "is_unanswerable": false,
+      "expected_doc_ids": [
+        "sql_read_replica_replication_lag",
+        "sql_postgres_mvcc_vacuum"
+      ],
+      "retrieved_doc_ids": [
+        "sql_read_replica_replication_lag",
+        "sql_postgres_mvcc_vacuum",
+        "sql_partitioning_time_series",
+        "sql_pgbouncer_connection_pooling",
+        "cloud_finops_spot_nodes"
+      ],
+      "retrieved_chunk_ids": [
+        "sql_read_replica_replication_lag#1",
+        "sql_postgres_mvcc_vacuum#1",
+        "sql_partitioning_time_series#0",
+        "sql_pgbouncer_connection_pooling#1",
+        "cloud_finops_spot_nodes#0"
+      ],
+      "retrieved_snippets": [
+        {
+          "chunk_id": "sql_read_replica_replication_lag#1",
+          "doc_id": "sql_read_replica_replication_lag",
+          "section_title": "Read Replica Routing and Replication Lag Mitigation > Replica Conflict Cancellations (`SQLSTATE 40001`) / Read Replica Routing and Replication Lag Mitigation > Causal Read-Your-Own-Writes (LSN Pinning) / Read Replica Routing and Replication Lag Mitigation > Automated Circuit Breaking on Lag SLA",
+          "score": 0.7066,
+          "text_preview": "## Replica Conflict Cancellations (`SQLSTATE 40001`)\nLong-running analytical `SELECT` queries on a read replica can conflict with incoming `VACUUM` WAL records from the primary that remove tuples still visible to the rep"
+        },
+        {
+          "chunk_id": "sql_postgres_mvcc_vacuum#1",
+          "doc_id": "sql_postgres_mvcc_vacuum",
+          "section_title": "PostgreSQL MVCC, Table Bloat, and Autovacuum Tuning > Tuning Autovacuum for High-Churn Tables / PostgreSQL MVCC, Table Bloat, and Autovacuum Tuning > Transaction ID (XID) Wraparound Protection / PostgreSQL MVCC, Table Bloat, and Autovacuum Tuning > Long-Running Transactions and Lock Safety",
+          "score": 0.6549,
+          "text_preview": "## Tuning Autovacuum for High-Churn Tables\nDefault PostgreSQL autovacuum settings (`autovacuum_vacuum_scale_factor = 0.2`, `autovacuum_vacuum_cost_limit = 200`) are too conservative for multi-million-row OLTP tables, cau"
+        },
+        {
+          "chunk_id": "sql_partitioning_time_series#0",
+          "doc_id": "sql_partitioning_time_series",
+          "section_title": "Time-Series Table Partitioning and Retention Archival > Declarative Range Partitioning / Time-Series Table Partitioning and Retention Archival > Partition Pruning and Query Requirements / Time-Series Table Partitioning and Retention Archival > Automated Lifecycle Management (`pg_partman`) / Time-Series Table Partitioning and Retention Archival > Lock-Free Retention Archival",
+          "score": 0.5704,
+          "text_preview": "# Time-Series Table Partitioning and Retention Archival\n\n## Declarative Range Partitioning\nAppend-only event tables exceeding `100 GB` or `500 million` rows suffer from massive B-Tree index depth, slow `VACUUM` cycles, a"
+        }
+      ],
+      "answer": "Long-running analytical `SELECT` queries on a read replica can conflict with incoming `VACUUM` WAL records from the primary that remove tuples still visible to the replica query [sql_read_replica_replication_lag#1]. Append-only event tables exceeding `100 GB` or `500 million` rows suffer from massive B-Tree index depth, slow `VACUUM` cycles, and expensive `DELETE`-based retention cleanups that create huge dead-tuple bloat [sql_partitioning_time_series#0]. Enabling `hot_standby_feedback = on` tells the primary not to vacuum tuples needed by replica queries, eliminating query cancellations\u2014at the cost of causing **table bloat on the primary** if an analyst leaves a replica query open for hours [sql_read_replica_replication_lag#1]. If the replica has not yet replayed that LSN, route the read to the primary [sql_read_replica_replication_lag#1].",
+      "citations": [
+        "sql_read_replica_replication_lag#1",
+        "sql_partitioning_time_series#0"
+      ],
+      "abstained": false,
+      "relevance_score": 0.7639,
+      "latency_ms": 10.179,
+      "metrics": {
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "context_precision": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.825,
+        "citation_accuracy": 1.0
+      }
+    },
+    {
+      "id": "eval_021",
+      "question": "Why can high-concurrency microservices hit connection exhaustion even with PgBouncer transaction mode if prepared statements or long failovers occur?",
+      "difficulty": "multi_hop",
+      "is_unanswerable": false,
+      "expected_doc_ids": [
+        "sql_pgbouncer_connection_pooling",
+        "cloud_multi_region_failover"
+      ],
+      "retrieved_doc_ids": [
+        "sql_pgbouncer_connection_pooling",
+        "sql_postgres_mvcc_vacuum",
+        "sql_read_replica_replication_lag",
+        "cloud_multi_region_failover",
+        "sec_soc2_audit_logging"
+      ],
+      "retrieved_chunk_ids": [
+        "sql_pgbouncer_connection_pooling#1",
+        "sql_postgres_mvcc_vacuum#1",
+        "sql_read_replica_replication_lag#1",
+        "cloud_multi_region_failover#0",
+        "sec_soc2_audit_logging#0"
+      ],
+      "retrieved_snippets": [
+        {
+          "chunk_id": "sql_pgbouncer_connection_pooling#1",
+          "doc_id": "sql_pgbouncer_connection_pooling",
+          "section_title": "PgBouncer Connection Pooling and Exhaustion Mitigation > Pooling Modes: Transaction vs. Session / PgBouncer Connection Pooling and Exhaustion Mitigation > Production Pool Sizing Parameters / PgBouncer Connection Pooling and Exhaustion Mitigation > Diagnosing `ERR_POOL_EXHAUSTED_53300`",
+          "score": 0.664,
+          "text_preview": "## Pooling Modes: Transaction vs. Session\n- **Transaction Pooling (`pool_mode = transaction`):** Recommended default for stateless web/API services. A server connection is assigned to a client only for the duration of on"
+        },
+        {
+          "chunk_id": "sql_postgres_mvcc_vacuum#1",
+          "doc_id": "sql_postgres_mvcc_vacuum",
+          "section_title": "PostgreSQL MVCC, Table Bloat, and Autovacuum Tuning > Tuning Autovacuum for High-Churn Tables / PostgreSQL MVCC, Table Bloat, and Autovacuum Tuning > Transaction ID (XID) Wraparound Protection / PostgreSQL MVCC, Table Bloat, and Autovacuum Tuning > Long-Running Transactions and Lock Safety",
+          "score": 0.4885,
+          "text_preview": "## Tuning Autovacuum for High-Churn Tables\nDefault PostgreSQL autovacuum settings (`autovacuum_vacuum_scale_factor = 0.2`, `autovacuum_vacuum_cost_limit = 200`) are too conservative for multi-million-row OLTP tables, cau"
+        },
+        {
+          "chunk_id": "sql_read_replica_replication_lag#1",
+          "doc_id": "sql_read_replica_replication_lag",
+          "section_title": "Read Replica Routing and Replication Lag Mitigation > Replica Conflict Cancellations (`SQLSTATE 40001`) / Read Replica Routing and Replication Lag Mitigation > Causal Read-Your-Own-Writes (LSN Pinning) / Read Replica Routing and Replication Lag Mitigation > Automated Circuit Breaking on Lag SLA",
+          "score": 0.4727,
+          "text_preview": "## Replica Conflict Cancellations (`SQLSTATE 40001`)\nLong-running analytical `SELECT` queries on a read replica can conflict with incoming `VACUUM` WAL records from the primary that remove tuples still visible to the rep"
+        }
+      ],
+      "answer": "**Prepared Statement Gotcha:** Older PgBouncer versions reject protocol-level prepared statements in transaction mode unless clients disable them (`prepareThreshold=0` in JDBC, `statement_cache_size=0` in asyncpg) or PgBouncer >= 1.21 is configured with `max_prepared_statements = 100` [sql_pgbouncer_connection_pooling#1]. Edge gateways inject `X-Region-Failover-Mode: promoted-standby` so downstream microservices bypass stale local caches and re-establish connection pools [cloud_multi_region_failover#0]. High `cl_waiting` with `sv_active == default_pool_size` indicates slow queries holding transactions open too long [sql_pgbouncer_connection_pooling#1]. **Session Pooling (`pool_mode = session`):** Server connection remains bound until the client disconnects [sql_pgbouncer_connection_pooling#1].",
+      "citations": [
+        "sql_pgbouncer_connection_pooling#1",
+        "cloud_multi_region_failover#0"
+      ],
+      "abstained": false,
+      "relevance_score": 0.6139,
+      "latency_ms": 9.771,
+      "metrics": {
+        "recall_at_3": 0.5,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.8772,
+        "context_precision": 0.75,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.825,
+        "citation_accuracy": 1.0
+      }
+    },
+    {
+      "id": "eval_029",
+      "question": "What is the exact SLA financial penalty credit percentage for GraphQL federation downtime in Tier-0?",
+      "difficulty": "unanswerable",
+      "is_unanswerable": true,
+      "expected_doc_ids": [],
+      "retrieved_doc_ids": [
+        "sec_incident_response_sev1",
+        "sec_soc2_audit_logging",
+        "sql_read_replica_replication_lag",
+        "ml_feature_store_online_offline_skew",
+        "ml_drift_detection_psi"
+      ],
+      "retrieved_chunk_ids": [
+        "sec_incident_response_sev1#0",
+        "sec_soc2_audit_logging#0",
+        "sql_read_replica_replication_lag#1",
+        "ml_feature_store_online_offline_skew#1",
+        "ml_drift_detection_psi#0"
+      ],
+      "retrieved_snippets": [
+        {
+          "chunk_id": "sec_incident_response_sev1#0",
+          "doc_id": "sec_incident_response_sev1",
+          "section_title": "SEV-1 Security Incident Response Runbook (SEC-POL-055) > Severity Classification and Triage SLA",
+          "score": 0.5113,
+          "text_preview": "# SEV-1 Security Incident Response Runbook (SEC-POL-055)\n\n## Severity Classification and Triage SLA\nA `SEV-1` security incident covers confirmed unauthorized access to production customer data, active ransomware/cryptomi"
+        },
+        {
+          "chunk_id": "sec_soc2_audit_logging#0",
+          "doc_id": "sec_soc2_audit_logging",
+          "section_title": "SOC 2 Immutable Audit Logging and SIEM Ingestion (SEC-POL-031) > Tamper-Evident Log Retention / SOC 2 Immutable Audit Logging and SIEM Ingestion (SEC-POL-031) > Mandatory Structured JSON Schema / SOC 2 Immutable Audit Logging and SIEM Ingestion (SEC-POL-031) > PII Redaction and SIEM Alert Latency",
+          "score": 0.5078,
+          "text_preview": "# SOC 2 Immutable Audit Logging and SIEM Ingestion (SEC-POL-031)\n\n## Tamper-Evident Log Retention\nPolicy `SEC-POL-031` mandates immutable audit logging for all authentication events, IAM role assumptions, database schema"
+        },
+        {
+          "chunk_id": "sql_read_replica_replication_lag#1",
+          "doc_id": "sql_read_replica_replication_lag",
+          "section_title": "Read Replica Routing and Replication Lag Mitigation > Replica Conflict Cancellations (`SQLSTATE 40001`) / Read Replica Routing and Replication Lag Mitigation > Causal Read-Your-Own-Writes (LSN Pinning) / Read Replica Routing and Replication Lag Mitigation > Automated Circuit Breaking on Lag SLA",
+          "score": 0.5015,
+          "text_preview": "## Replica Conflict Cancellations (`SQLSTATE 40001`)\nLong-running analytical `SELECT` queries on a read replica can conflict with incoming `VACUUM` WAL records from the primary that remove tuples still visible to the rep"
+        }
+      ],
+      "answer": "Insufficient context: the retrieved knowledge base excerpts do not contain enough evidence to answer this question.",
+      "citations": [],
+      "abstained": true,
+      "relevance_score": 0.0829,
+      "latency_ms": 8.155,
+      "metrics": {
+        "recall_at_3": null,
+        "recall_at_5": null,
+        "mrr": null,
+        "ndcg_at_5": null,
+        "context_precision": null,
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "citation_accuracy": 1.0
+      }
+    },
+    {
+      "id": "eval_030",
+      "question": "Which Apache Kafka KRaft controller election timeout value is mandated for bare-metal Solaris hosts?",
+      "difficulty": "unanswerable",
+      "is_unanswerable": true,
+      "expected_doc_ids": [],
+      "retrieved_doc_ids": [
+        "ml_feature_store_online_offline_skew",
+        "sql_pgbouncer_connection_pooling",
+        "ml_model_registry_canary",
+        "sql_btree_vs_gin_indexing",
+        "sec_soc2_audit_logging"
+      ],
+      "retrieved_chunk_ids": [
+        "ml_feature_store_online_offline_skew#0",
+        "sql_pgbouncer_connection_pooling#1",
+        "ml_model_registry_canary#1",
+        "sql_btree_vs_gin_indexing#0",
+        "sec_soc2_audit_logging#0"
+      ],
+      "retrieved_snippets": [
+        {
+          "chunk_id": "ml_feature_store_online_offline_skew#0",
+          "doc_id": "ml_feature_store_online_offline_skew",
+          "section_title": "Feature Store Architecture and Training-Serving Skew > Online vs. Offline Feature Stores",
+          "score": 0.4893,
+          "text_preview": "# Feature Store Architecture and Training-Serving Skew\n\n## Online vs. Offline Feature Stores\nMachine learning pipelines maintain dual storage tiers backed by a single declarative feature definition:\n- **Offline Store (Ap"
+        },
+        {
+          "chunk_id": "sql_pgbouncer_connection_pooling#1",
+          "doc_id": "sql_pgbouncer_connection_pooling",
+          "section_title": "PgBouncer Connection Pooling and Exhaustion Mitigation > Pooling Modes: Transaction vs. Session / PgBouncer Connection Pooling and Exhaustion Mitigation > Production Pool Sizing Parameters / PgBouncer Connection Pooling and Exhaustion Mitigation > Diagnosing `ERR_POOL_EXHAUSTED_53300`",
+          "score": 0.4407,
+          "text_preview": "## Pooling Modes: Transaction vs. Session\n- **Transaction Pooling (`pool_mode = transaction`):** Recommended default for stateless web/API services. A server connection is assigned to a client only for the duration of on"
+        },
+        {
+          "chunk_id": "ml_model_registry_canary#1",
+          "doc_id": "ml_model_registry_canary",
+          "section_title": "ML Model Registry, Shadow Testing, and Canary Rollouts > Automated Canary Rollback Gates / ML Model Registry, Shadow Testing, and Canary Rollouts > Artifact Provenance and Reproducibility",
+          "score": 0.433,
+          "text_preview": "## Automated Canary Rollback Gates\nThe rollout controller evaluates Prometheus SLO gates every `60 seconds` during Canary promotion:\n- **Latency Gate:** `p99_latency_ms <= 85ms` (and within `15%` of baseline Production m"
+        }
+      ],
+      "answer": "Insufficient context: the retrieved knowledge base excerpts do not contain enough evidence to answer this question.",
+      "citations": [],
+      "abstained": true,
+      "relevance_score": 0.0782,
+      "latency_ms": 8.008,
+      "metrics": {
+        "recall_at_3": null,
+        "recall_at_5": null,
+        "mrr": null,
+        "ndcg_at_5": null,
+        "context_precision": null,
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "citation_accuracy": 1.0
+      }
+    },
+    {
+      "id": "eval_031",
+      "question": "What CUDA kernel version and NVLink topology are required for custom Triton FP4 quantization?",
+      "difficulty": "unanswerable",
+      "is_unanswerable": true,
+      "expected_doc_ids": [],
+      "retrieved_doc_ids": [
+        "ml_triton_dynamic_batching",
+        "cloud_k8s_autoscaling",
+        "sql_pgbouncer_connection_pooling",
+        "ml_model_registry_canary",
+        "sql_postgres_mvcc_vacuum"
+      ],
+      "retrieved_chunk_ids": [
+        "ml_triton_dynamic_batching#0",
+        "cloud_k8s_autoscaling#0",
+        "sql_pgbouncer_connection_pooling#1",
+        "ml_model_registry_canary#0",
+        "sql_postgres_mvcc_vacuum#0"
+      ],
+      "retrieved_snippets": [
+        {
+          "chunk_id": "ml_triton_dynamic_batching#0",
+          "doc_id": "ml_triton_dynamic_batching",
+          "section_title": "Inference Serving with Triton Dynamic Batching and ONNX Runtime > Dynamic Batching Configuration / Inference Serving with Triton Dynamic Batching and ONNX Runtime > CPU Threading and Memory Pinning / Inference Serving with Triton Dynamic Batching and ONNX Runtime > Queue Backpressure and Warmup",
+          "score": 0.4774,
+          "text_preview": "# Inference Serving with Triton Dynamic Batching and ONNX Runtime\n\n## Dynamic Batching Configuration\nFor transformer encoders and tabular GBDT/MLP models served via NVIDIA Triton Inference Server, dynamic batching groups"
+        },
+        {
+          "chunk_id": "cloud_k8s_autoscaling#0",
+          "doc_id": "cloud_k8s_autoscaling",
+          "section_title": "Kubernetes Workload Autoscaling and Node Provisioning > Horizontal Pod Autoscaler (HPA v2) / Kubernetes Workload Autoscaling and Node Provisioning > Disruption Budgets and Placement",
+          "score": 0.4763,
+          "text_preview": "# Kubernetes Workload Autoscaling and Node Provisioning\n\n## Horizontal Pod Autoscaler (HPA v2)\nStateless microservices scale horizontally using Kubernetes `autoscaling/v2` based on CPU utilization (`targetAverageUtilizat"
+        },
+        {
+          "chunk_id": "sql_pgbouncer_connection_pooling#1",
+          "doc_id": "sql_pgbouncer_connection_pooling",
+          "section_title": "PgBouncer Connection Pooling and Exhaustion Mitigation > Pooling Modes: Transaction vs. Session / PgBouncer Connection Pooling and Exhaustion Mitigation > Production Pool Sizing Parameters / PgBouncer Connection Pooling and Exhaustion Mitigation > Diagnosing `ERR_POOL_EXHAUSTED_53300`",
+          "score": 0.4486,
+          "text_preview": "## Pooling Modes: Transaction vs. Session\n- **Transaction Pooling (`pool_mode = transaction`):** Recommended default for stateless web/API services. A server connection is assigned to a client only for the duration of on"
+        }
+      ],
+      "answer": "Insufficient context: the retrieved knowledge base excerpts do not contain enough evidence to answer this question.",
+      "citations": [],
+      "abstained": true,
+      "relevance_score": 0.1563,
+      "latency_ms": 7.82,
+      "metrics": {
+        "recall_at_3": null,
+        "recall_at_5": null,
+        "mrr": null,
+        "ndcg_at_5": null,
+        "context_precision": null,
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "citation_accuracy": 1.0
+      }
+    }
+  ]
+}
